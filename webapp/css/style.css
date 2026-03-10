@@ -1,0 +1,9 @@
+.txtNegritaRojo .sapMObjectNumberText { color: #cc0000 !important; font-weight: 900 !important; }
+.txtNegritaVerde .sapMObjectNumberText { color: #1b5e20 !important; font-weight: 900 !important; }
+.txtNegritaNegro .sapMObjectNumberText { color: #000000 !important; font-weight: 900 !important; }
+
+#signature-pad {
+    display: block;
+    margin: 0 auto;
+    touch-action: none;
+}

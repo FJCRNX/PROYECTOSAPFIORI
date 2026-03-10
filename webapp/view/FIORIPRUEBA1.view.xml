@@ -1,0 +1,71 @@
+<mvc:View 
+    controllerName="project1.controller.FIORIPRUEBA1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:micro="sap.suite.ui.microchart"
+    displayBlock="true">
+    <Page id="pageInventory" title="Inventario Físico (KUMO)">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button icon="sap-icon://nav-back" />
+                </contentLeft>
+                
+                <contentMiddle>
+                    <Link text="Ref: INV-2026-03 (Sinaloa)" press="onShowGlobalProgress" />
+                </contentMiddle>
+                
+                <contentRight>
+                    <Button icon="sap-icon://refresh" text="Actualizar" press="onUpdateStock" />
+                    <Button icon="sap-icon://accept" text="Terminar" type="Emphasized" press="onFinishCount" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <Label text="Avance del Documento Actual" />
+                <micro:ComparisonMicroChart size="S">
+                    <micro:data>
+                        <micro:ComparisonMicroChartData value="75" title="Avance %" color="Good" />
+                    </micro:data>
+                </micro:ComparisonMicroChart>
+            </VBox>
+
+            <Table id="inventoryTable" items="{/documentos}" sticky="ColumnHeaders">
+                <columns>
+                    <Column width="9rem"><Text text="Ubicación / Mat." /></Column>
+                    <Column minWidth="12rem"><Text text="Descripción" /></Column>
+                    <Column width="7rem" hAlign="Center"><Text text="Conteo" /></Column>
+                    <Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="Resguardo" /></Column>
+                    <Column hAlign="End" minScreenWidth="Desktop" demandPopin="true"><Text text="Stock Act." /></Column>
+                    <Column hAlign="End" width="7rem"><Text text="Dif. Cant." /></Column>
+                    <Column hAlign="End" width="9rem"><Text text="Dif. Importe" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem vAlign="Middle">
+                        <cells>
+                            <VBox>
+                                <ObjectStatus text="{ubicacion}" state="Information" fontWeight="Bold" />
+                                <Text text="{material}" />
+                            </VBox>
+                            <Text text="{descripcion}" wrapping="true" />
+                            <Input value="{conteoFisico}" type="Number" textAlign="Center" change="onCalculate" />
+                            <Text text="{resguardo}" />
+                            <ObjectNumber number="{stockActual}" />
+                            
+                            <ObjectNumber 
+                                number="{difCant}" 
+                                class="{= ${difCant} &lt; 0 ? 'txtNegritaRojo' : (${difCant} > 0 ? 'txtNegritaVerde' : 'txtNegritaNegro') }" />
+                            
+                            <ObjectNumber 
+                                number="{difImporte}" 
+                                unit="MXN"
+                                class="{= ${difImporte} &lt; 0 ? 'txtNegritaRojo' : (${difImporte} > 0 ? 'txtNegritaVerde' : 'txtNegritaNegro') }" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
